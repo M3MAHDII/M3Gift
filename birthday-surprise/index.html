@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#050407" />
+  <meta name="description" content="A Little Birthday Surprise" />
+  <title>A Little Birthday Surprise</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- Ambient background glow -->
+    <div class="ambient" aria-hidden="true">
+      <span class="ambient-glow glow-a"></span>
+      <span class="ambient-glow glow-b"></span>
+    </div>
+
+    <!-- Stage 1: Welcome -->
+    <section class="stage stage-welcome" id="stage-welcome" data-stage="welcome">
+      <p class="eyebrow eyebrow-en">A LITTLE BIRTHDAY SURPRISE</p>
+      <div class="welcome-center">
+        <h1 class="welcome-title">
+          این رو <span class="accent">محمد مهدی</span> ساخته
+        </h1>
+        <p class="welcome-sub">یه چیز کوچولو برات آماده کردم...</p>
+      </div>
+      <div class="welcome-bottom">
+        <button class="btn btn-primary" id="btn-start" type="button">بریم ببینیم؟</button>
+      </div>
+    </section>
+
+    <!-- Stage 2: Question -->
+    <section class="stage stage-question" id="stage-question" data-stage="question">
+      <p class="eyebrow eyebrow-en">BEFORE WE BEGIN...</p>
+      <div class="question-center">
+        <p class="question-lead">یه سؤال دارم قبل از شروع</p>
+        <h2 class="question-main">دوستم داری؟</h2>
+      </div>
+      <div class="question-actions" id="question-actions">
+        <button class="btn btn-primary btn-yes" id="btn-yes" type="button">آره ❤️</button>
+        <button class="btn btn-ghost btn-no" id="btn-no" type="button">نه</button>
+      </div>
+    </section>
+
+    <!-- Stage 3: Gift -->
+    <section class="stage stage-gift" id="stage-gift" data-stage="gift">
+      <div class="gift-heart" id="gift-heart" aria-hidden="true">❤</div>
+      <div class="gift-text">
+        <h2 class="gift-title">عالیه!</h2>
+        <p class="gift-sub">این تقدیم به تو ❤️</p>
+        <p class="gift-note">یه سورپرایز از طرف محمد مهدی</p>
+      </div>
+      <div class="gift-bottom">
+        <button class="btn btn-primary" id="btn-gift" type="button">ببینیم چی توشه</button>
+      </div>
+    </section>
+
+    <!-- Stage 4: Eye cinematic scene -->
+    <section class="stage stage-scene" id="stage-scene" data-stage="scene">
+      <canvas id="scene-canvas" aria-label="Eye made of characters"></canvas>
+    </section>
+
+    <!-- Stage 5: Final birthday message -->
+    <section class="stage stage-message" id="stage-message" data-stage="message">
+      <canvas id="sparkle-canvas" aria-hidden="true"></canvas>
+      <canvas id="final-canvas" aria-hidden="true"></canvas>
+      <div class="message-wrap">
+        <h2 class="message-line message-line-1" id="line-1" aria-live="polite"></h2>
+        <p class="message-line message-line-2" id="line-2" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- Audio player (structure ready, no audio file yet) -->
+    <div class="audio-player" id="audio-player" hidden>
+      <button class="audio-btn" id="audio-toggle" type="button" aria-label="پخش موسیقی">▶</button>
+      <input class="audio-range" id="audio-volume" type="range" min="0" max="1" step="0.01" value="0.6" aria-label="صدا" />
+      <audio id="audio-el" preload="none"></audio>
+    </div>
+
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/ascii-generator.js"></script>
+  <script src="js/eye-animation.js"></script>
+  <script src="js/heart-animation.js"></script>
+  <script src="js/sparkles.js"></script>
+  <script src="js/birthday-message.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

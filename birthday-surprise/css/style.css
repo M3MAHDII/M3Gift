@@ -1,0 +1,498 @@
+/* =====================================================
+   Birthday Surprise — استایل اصلی
+   Cinematic / Minimal / Romantic / Dark
+   RTL, mobile-first
+   ===================================================== */
+
+:root {
+  --bg: #050407;
+  --bg-deep: #020204;
+  --red: #FF3F75;
+  --pink: #FF78A8;
+  --purple-dark: #24172A;
+  --white: #FFFFFF;
+  --text-muted: rgba(255, 255, 255, 0.55);
+  --text-soft: rgba(255, 255, 255, 0.78);
+
+  --font-fa: 'Vazirmatn', 'Tahoma', 'Segoe UI', sans-serif;
+  --font-mono: 'SFMono-Regular', 'Consolas', 'Menlo', 'Courier New', monospace;
+
+  --radius: 999px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  direction: rtl;
+  -webkit-text-size-adjust: 100%;
+  height: 100%;
+}
+
+body {
+  direction: rtl;
+  font-family: var(--font-fa);
+  background: var(--bg);
+  color: var(--white);
+  min-height: 100%;
+  height: 100%;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+#app {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(36, 23, 42, 0.85) 0%, transparent 70%),
+    var(--bg);
+}
+
+/* ---------- Ambient background glow ---------- */
+.ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.ambient-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.5;
+  will-change: transform, opacity;
+}
+
+.glow-a {
+  width: 70vmin;
+  height: 70vmin;
+  top: -22vmin;
+  right: -16vmin;
+  background: radial-gradient(circle, rgba(255, 63, 117, 0.22) 0%, transparent 70%);
+}
+
+.glow-b {
+  width: 60vmin;
+  height: 60vmin;
+  bottom: -18vmin;
+  left: -14vmin;
+  background: radial-gradient(circle, rgba(120, 60, 160, 0.22) 0%, transparent 70%);
+}
+
+/* ---------- Stages ---------- */
+.stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(24px, 6vh, 56px) clamp(20px, 6vw, 48px);
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.stage.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.eyebrow-en {
+  position: absolute;
+  top: clamp(22px, 5vh, 48px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: clamp(0.58rem, 2.2vw, 0.72rem);
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
+  direction: ltr;
+  font-weight: 500;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  font-family: var(--font-fa);
+  font-size: clamp(0.92rem, 4vw, 1.05rem);
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  padding: 14px 34px;
+  min-height: 48px;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--white);
+  transition: background 0.25s var(--ease), border-color 0.25s var(--ease),
+    transform 0.2s var(--ease), box-shadow 0.3s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--red) 0%, var(--pink) 100%);
+  color: var(--white);
+  box-shadow: 0 10px 34px -12px rgba(255, 63, 117, 0.7);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 14px 42px -10px rgba(255, 63, 117, 0.85);
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--text-soft);
+}
+
+.btn-ghost:hover {
+  border-color: rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+/* =====================================================
+   STAGE 1 — Welcome
+   ===================================================== */
+.welcome-center {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-items: center;
+}
+
+.welcome-title {
+  font-size: clamp(1.35rem, 6.2vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.7;
+  letter-spacing: -0.2px;
+}
+
+.welcome-title .accent {
+  color: var(--pink);
+  text-shadow: 0 0 28px rgba(255, 120, 168, 0.45);
+}
+
+.welcome-sub {
+  font-size: clamp(0.88rem, 3.8vw, 1.05rem);
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.welcome-bottom {
+  position: absolute;
+  bottom: clamp(48px, 11vh, 96px);
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+}
+
+/* =====================================================
+   STAGE 2 — Question
+   ===================================================== */
+.question-center {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+}
+
+.question-lead {
+  font-size: clamp(0.95rem, 4vw, 1.15rem);
+  color: var(--text-soft);
+  font-weight: 400;
+}
+
+.question-main {
+  font-size: clamp(2.1rem, 10vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--white);
+  text-shadow: 0 0 40px rgba(255, 63, 117, 0.18);
+}
+
+.question-actions {
+  position: absolute;
+  bottom: clamp(48px, 11vh, 96px);
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(14px, 4vw, 22px);
+  flex-wrap: wrap;
+}
+
+/* The "No" button escapes — it gets moved inside a fixed-position layer.
+   We switch the container to static coordinates when moving. */
+.btn-no.is-escaped {
+  position: fixed;
+  z-index: 50;
+  margin: 0;
+}
+
+/* Arrow that appears next to the Yes button on the first "No" click */
+.yes-arrow {
+  position: fixed;
+  z-index: 60;
+  pointer-events: none;
+  font-family: var(--font-fa);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--pink);
+  text-shadow: 0 0 18px rgba(255, 120, 168, 0.8);
+  opacity: 0;
+}
+
+/* While the No button is escaping, keep the Yes button anchored at the bottom */
+.question-actions {
+  transform-origin: bottom center;
+}
+
+/* =====================================================
+   STAGE 3 — Gift
+   ===================================================== */
+.gift-heart {
+  font-size: clamp(4rem, 18vw, 7rem);
+  line-height: 1;
+  color: var(--red);
+  text-shadow:
+    0 0 30px rgba(255, 63, 117, 0.7),
+    0 0 90px rgba(255, 63, 117, 0.4);
+  position: relative;
+  z-index: 1;
+}
+
+.gift-text {
+  margin-top: clamp(18px, 4vh, 32px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+.gift-title {
+  font-size: clamp(1.9rem, 8.5vw, 3rem);
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.gift-sub {
+  font-size: clamp(0.95rem, 4.2vw, 1.2rem);
+  font-weight: 500;
+  color: var(--pink);
+}
+
+.gift-note {
+  font-size: clamp(0.78rem, 3.2vw, 0.9rem);
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.gift-bottom {
+  position: absolute;
+  bottom: clamp(48px, 11vh, 96px);
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+}
+
+/* =====================================================
+   STAGE 4 — Eye cinematic scene
+   ===================================================== */
+.stage-scene {
+  padding: 0;
+  background: var(--bg-deep);
+}
+
+#scene-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* =====================================================
+   STAGE 5 — Final message
+   ===================================================== */
+.stage-message {
+  padding: 0;
+  background: var(--bg-deep);
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+#sparkle-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#final-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.message-wrap {
+  position: relative;
+  z-index: 2;
+  margin-top: clamp(230px, 56vh, 520px);
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 3vh, 26px);
+  align-items: center;
+  width: 100%;
+}
+
+.message-line {
+  font-weight: 700;
+  line-height: 1.9;
+  text-align: center;
+  min-height: 1.2em;
+}
+
+.message-line-1 {
+  font-size: clamp(1.5rem, 7.2vw, 2.6rem);
+  color: var(--white);
+}
+
+.message-line-1 .name {
+  color: var(--pink);
+  text-shadow: 0 0 24px rgba(255, 120, 168, 0.55);
+}
+
+.message-line-2 {
+  font-size: clamp(1.1rem, 5.2vw, 1.7rem);
+  font-weight: 600;
+  color: var(--pink);
+  opacity: 0.92;
+}
+
+/* Typing caret */
+.caret {
+  display: inline-block;
+  width: 0.06em;
+  height: 1em;
+  background: currentColor;
+  margin-inline-start: 0.08em;
+  vertical-align: -0.12em;
+  animation: caretBlink 0.9s steps(1) infinite;
+  opacity: 0.85;
+}
+
+/* =====================================================
+   Audio player (structure only, hidden for now)
+   ===================================================== */
+.audio-player {
+  position: fixed;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  left: 16px;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  background: rgba(10, 8, 12, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.audio-player[hidden] {
+  display: none;
+}
+
+.audio-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, var(--red), var(--pink));
+  color: #fff;
+  font-size: 0.8rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.audio-range {
+  width: 70px;
+  accent-color: var(--pink);
+  cursor: pointer;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 360px) {
+  .question-actions {
+    gap: 10px;
+  }
+  .btn {
+    padding: 13px 26px;
+  }
+}
+
+/* ---------- Landscape phones: keep content compact ---------- */
+@media (max-height: 480px) and (orientation: landscape) {
+  .eyebrow-en {
+    top: 12px;
+  }
+  .welcome-bottom,
+  .question-actions,
+  .gift-bottom {
+    bottom: 20px;
+  }
+  .welcome-center {
+    gap: 8px;
+  }
+  .welcome-title {
+    font-size: clamp(1.1rem, 4.4vw, 1.8rem);
+  }
+  .question-main {
+    font-size: clamp(1.6rem, 6vw, 2.6rem);
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
